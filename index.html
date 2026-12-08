@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الذكاء الاصطناعي التوليدي — صفحة بحثية تفاعلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-alt: #e6eef8;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --secondary: #0f766e;
+      --secondary-hover: #115e59;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --fail-bg: #fee2e2;
+      --fail-text: #991b1b;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    body.alt-theme {
+      --bg-page: #fef9ec;
+      --bg-alt: #fdf0cc;
+      --bg-card: #fffdf9;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --secondary: #b45309;
+      --secondary-hover: #92400e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", Tahoma, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+      font-size: 16px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .site-header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #ffffff;
+      padding: 40px 0;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .site-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      opacity: 0.92;
+      margin-bottom: 20px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .welcome-banner {
+      display: none;
+      margin-top: 18px;
+      padding: 12px 18px;
+      border-radius: var(--radius);
+      background-color: rgba(255, 255, 255, 0.18);
+      font-weight: 600;
+    }
+
+    .welcome-banner.show {
+      display: block;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .key-points {
+      padding-right: 20px;
+      margin-bottom: 16px;
+      color: var(--text-muted);
+    }
+
+    .key-points li {
+      margin-bottom: 6px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .data-table th,
+    .data-table td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: right;
+    }
+
+    .data-table th {
+      background-color: var(--bg-alt);
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .grade-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      margin-bottom: 16px;
+    }
+
+    input[type="number"] {
+      flex: 1 1 200px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    input[type="number"]:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 7px 14px;
+      font-size: 0.88rem;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-alt);
+    }
+
+    .result-text {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background-color: var(--bg-alt);
+      font-weight: 700;
+    }
+
+    .result-pass {
+      background-color: var(--success-bg) !important;
+      color: var(--success-text) !important;
+    }
+
+    .result-fail {
+      background-color: var(--fail-bg) !important;
+      color: var(--fail-text) !important;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 22px 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .site-header h1 {
+        font-size: 1.55rem;
+      }
+
+      .card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>الذكاء الاصطناعي التوليدي (Generative AI)</h1>
+      <p class="subtitle">دراسة في آليات عمل النماذج التوليدية، تطبيقاتها الحديثة، والتحديات الأخلاقية</p>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" onclick="sayhello()">اضغط هنا للترحيب</button>
+        <button type="button" class="btn btn-secondary" onclick="toggleTheme()">تغيير لون الخلفية</button>
+      </div>
+      <div id="welcome-banner" class="welcome-banner" role="status" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-header">
+        <h2>مقدمة حول الذكاء الاصطناعي التوليدي</h2>
+        <button type="button" class="btn btn-outline" onclick="toggleSection('research-details')">إظهار / إخفاء التفاصيل</button>
+      </div>
+      <div id="research-details">
+        <p>
+          يُعد الذكاء الاصطناعي التوليدي فرعاً متقدماً من تعلم الآلة يعتمد على نماذج عميقة (مثل المحولات Transformers
+          والنماذج الانتشارية Diffusion Models) لتعلّم الأنماط من البيانات الضخمة وإنشاء محتوى جديد وأصيل
+          يشمل النصوص، والصور، والصوت، والبرمجيات.
+        </p>
+        <ul class="key-points">
+          <li><strong>النماذج اللغوية الكبيرة (LLMs):</strong> توليد النصوص، التلخيص، الترجمة، وكتابة الأكواد البرمجية.</li>
+          <li><strong>توليد الوسائط المتعددة:</strong> إنشاء الصور والتصاميم والمقاطع الصوتية والمرئية من وصف نصي.</li>
+          <li><strong>التحديات الأساسية:</strong> التحيز في البيانات، هلوسة المعلومات، وحقوق الملكية الفكرية.</li>
+        </ul>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>نوع النموذج</th>
+              <th>المخرجات الرئيسية</th>
+              <th>أبرز التطبيقات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>نماذج المحولات (Transformers)</td>
+              <td>نصوص وأكواد برمجية</td>
+              <td>المساعدات الذكية، تحليل البيانات، الترجمة</td>
+            </tr>
+            <tr>
+              <td>نماذج الانتشار (Diffusion)</td>
+              <td>صور وتصاميم فنية</td>
+              <td>التصميم الجرافيكي، النمذجة البصرية، الإعلان</td>
+            </tr>
+            <tr>
+              <td>النماذج الصوتية والتوليدية المتعددة</td>
+              <td>صوت وفيديو ومحتوى مدمج</td>
+              <td>التعليق الصوتي، التعليم التفاعلي، المحاكاة</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>أداة تقييم درجات اختبار المادة</h2>
+      <p class="hint">أدخل الدرجة (من 0 إلى 100) لمعرفة حالة الطالب (النجاح من 50 فأعلى):</p>
+      <div class="grade-box">
+        <input type="number" id="score" min="0" max="100" placeholder="ادخل الدرجة">
+        <button type="button" class="btn btn-primary" onclick="checkgrade()">اضغط للحصول على النتيجة</button>
+      </div>
+      <p id="result" class="result-text">النتيجة ستظهر هنا...</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>بحث حول الذكاء الاصطناعي التوليدي — التكليف النهائي داخل مستودع <strong>Final Task</strong> على GitHub.</p>
+    </div>
+  </footer>
+
+  <script>
+    function sayhello() {
+      const message = "أهلاً بك! نرحب بك في صفحة البحث عن الذكاء الاصطناعي التوليدي.";
+      const banner = document.getElementById("welcome-banner");
+
+      if (banner) {
+        banner.textContent = message;
+        banner.classList.add("show");
+      }
+
+      alert("اهلا بيك");
+    }
+
+    function checkgrade() {
+      const inputEl = document.getElementById("score");
+      const resultEl = document.getElementById("result");
+      const rawValue = inputEl.value.trim();
+
+      resultEl.classList.remove("result-pass", "result-fail");
+
+      if (rawValue === "") {
+        resultEl.innerText = "من فضلك أدخل الدرجة أولاً";
+        return;
+      }
+
+      const deger = Number(rawValue);
+
+      if (deger >= 50) {
+        resultEl.innerText = "الطالب ناجح";
+        resultEl.classList.add("result-pass");
+      } else {
+        resultEl.innerText = "الطالب راسب";
+        resultEl.classList.add("result-fail");
+      }
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("alt-theme");
+    }
+
+    function toggleSection(sectionId) {
+      const section = document.getElementById(sectionId);
+      if (section) {
+        section.classList.toggle("hidden");
+      }
+    }
+  </script>
+</body>
+</html>
